@@ -1,5 +1,6 @@
 from pathlib import Path
 from datetime import datetime
+from collections import Counter
 from bs4 import BeautifulSoup
 
 DATA_DIR = Path(__file__).resolve().parent.parent / "data"
@@ -43,7 +44,7 @@ def publication_date(value):
     return f"{day}T{clock}"
 
 
-def parse_file(path):
+def parse_file(path, missing):
     source = path.read_text(encoding="latin-1")
     for code in range(32):
         if code not in (9, 10, 13):
@@ -53,6 +54,9 @@ def parse_file(path):
         title = field(article, "title")
         body = field(article, "body")
         dateline = field(article, "dateline")
+        for key, value in [("title", title), ("body", body), ("dateline", dateline)]:
+            if value is None:
+                missing[key] += 1
 
         content = body
         text = article.find("text")
@@ -68,3 +72,18 @@ def parse_file(path):
             "places": labels(article, "places"), "topics": labels(article, "topics"),
             "authors": authors(field(article, "author")),
         }
+
+
+if __name__ == "__main__":
+    files = sorted(DATA_DIR.rglob("reut2-*.sgm"))
+    if not files:
+        raise SystemExit("No Reuters files found in " + str(DATA_DIR))
+    missing = Counter()
+    total = 0
+    for path in files:
+        for article in parse_file(path, missing):
+            total += 1
+    print("Files read:", len(files))
+    print("Total articles:", total)
+    for key in ("title", "body", "dateline"):
+        print("Missing", key, "=", missing[key])
