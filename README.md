@@ -18,17 +18,25 @@ Information Retrieval course project that aims to build a search engine over the
 - Elasticsearch
 - Docker
 - BeautifulSoup
+- spaCy
+- Dateparser
+- GeoNamesCache
 
 ## Project Structure
 
 ```text
 reuters-search/
 ├── config/
+│   ├── country_centroids.csv
+│   ├── country_centroids.LICENSE
+│   └── index.json
 ├── data/
 ├── docs/
 ├── evaluation/
 ├── reuters_search/
 │   ├── extractors/
+│   │   ├── geographic.py
+│   │   └── temporal.py
 │   ├── web/
 │   ├── api.py
 │   ├── embeddings.py
@@ -44,27 +52,19 @@ reuters-search/
 
 ## Installation
 
-Install the required dependencies:
-
 ```bash
 pip install -r requirements.txt
+python -m spacy download en_core_web_lg
 ```
 
 Place the Reuters-21578 SGML files inside the `data/` directory.
 
 ## Task 1 — Collection Parsing
 
-The parser reads the Reuters SGML files and converts each article into a structured Python dictionary.
-
-### Features
-
-- SGML parsing using BeautifulSoup.
-- Latin-1 encoding support.
-- Data cleaning and HTML entity decoding.
-- Article metadata extraction.
-- Publication date normalization.
-- Missing field handling.
-- Support for BRIEF and UNPROC articles.
+- Parse SGML files using BeautifulSoup.
+- Extract article content and metadata.
+- Normalize publication dates.
+- Handle missing fields and invalid characters.
 
 ### Execution
 
@@ -72,7 +72,7 @@ The parser reads the Reuters SGML files and converts each article into a structu
 python -m reuters_search.parser
 ```
 
-### Expected Parsing Results
+### Results
 
 | Metric | Count |
 |---|---:|
@@ -82,10 +82,43 @@ python -m reuters_search.parser
 | Missing bodies | 2,535 |
 | Missing datelines | 2,535 |
 
+## Task 2 — Temporal and Geographic Extraction
+
+- Extract and normalize temporal expressions.
+- Handle relative dates and date ranges.
+- Extract geographic entities using spaCy.
+- Convert place names into coordinates using offline geocoding.
+- Resolve ambiguous city names using country context.
+- Combine temporal and geographic results into enriched articles.
+
+### Execution
+
+```bash
+python -m reuters_search.enrich
+```
+
+### Output
+
+```text
+data/enriched/reuters.jsonl
+```
+
+### Results
+
+| Metric | Count |
+|---|---:|
+| Processed articles | 21,578 |
+| Unique article IDs | 21,578 |
+| Articles with enrichment fields | 21,578 |
+
+All articles were successfully processed, and sample temporal and geographic extraction tests passed.
+
+Geographic coverage and ambiguity resolution have limitations that will be evaluated in Task 6.
+
 ## Project Roadmap
 
 - [x] Task 1 — Collection Parsing and Data Cleaning
-- [ ] Task 2 — Temporal and Geographic Extraction
+- [x] Task 2 — Temporal and Geographic Extraction
 - [ ] Task 3 — Elasticsearch Mapping and Settings
 - [ ] Task 4 — Document Indexing
 - [ ] Task 5 — Query Processing and Analytics
@@ -98,7 +131,7 @@ python -m reuters_search.parser
 
 ## Project Status
 
-Task 1 has been implemented. The next phase is temporal and geographic extraction.
+Tasks 1 and 2 have been implemented and validated. The next phase is Elasticsearch mapping and configuration.
 
 ## Academic Information
 
