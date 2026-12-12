@@ -5,7 +5,7 @@ services:
       discovery.type: single-node
       xpack.security.enabled: "false"
     ports:
-      - "127.0.0.1:9200:9200"
+            - "127.0.0.1:${ELASTICSEARCH_PORT:-9200}:9200"
     mem_limit: 1g
     volumes:
       - elasticsearch_data_v9:/usr/share/elasticsearch/data
