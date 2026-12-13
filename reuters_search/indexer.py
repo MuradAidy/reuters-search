@@ -1,4 +1,9 @@
+import argparse
 import json
+from itertools import islice
+
+from elasticsearch import Elasticsearch
+from elasticsearch.helpers import streaming_bulk
 
 from .embeddings import article_embedding
 from .extractors.geographic import choose_geopoint
@@ -15,10 +20,9 @@ def read_enriched_articles(path):
                 yield json.loads(line)
 
 
-def read_mapping_fields(path):
+def read_mapping(path):
     with path.open(encoding="utf-8") as file:
-        mapping = json.load(file)
-    return set(mapping["mappings"]["properties"])
+        return json.load(file)
 
 
 def prepare_document(article, fields):
@@ -39,13 +43,59 @@ def prepare_document(article, fields):
     return document
 
 
-if __name__ == "__main__":
-    fields = read_mapping_fields(MAPPING_FILE)
-    article = next(read_enriched_articles(INPUT_FILE), None)
-    if article is None:
-        raise SystemExit("No articles found in " + str(INPUT_FILE))
+def index_actions(articles, fields, index_name):
+    for article in articles:
+        document = prepare_document(article, fields)
+        yield {
+            "_index": index_name,
+            "_id": document["id"],
+            "_source": document,
+        }
 
-    document = prepare_document(article, fields)
-    print("Article ID:", document["id"])
-    print("Geopoint source:", document["geopoint_source"])
-    print("Vector dimensions:", len(document["content_vector"]))
+
+def main():
+    parser = argparse.ArgumentParser(description="Index enriched Reuters articles")
+    parser.add_argument("--index", required=True, help="Name of a new index")
+    parser.add_argument("--url", default="http://127.0.0.1:9200")
+    parser.add_argument("--limit", type=int, help="Index only the first N articles")
+    args = parser.parse_args()
+
+    if args.limit is not None and args.limit < 1:
+        parser.error("--limit must be at least 1")
+
+    mapping = read_mapping(MAPPING_FILE)
+    fields = set(mapping["mappings"]["properties"])
+
+    articles = read_enriched_articles(INPUT_FILE)
+    if args.limit is not None:
+        articles = islice(articles, args.limit)
+
+    indexed = 0
+    failed = 0
+
+    with Elasticsearch(args.url, request_timeout=60) as client:
+        client.indices.create(index=args.index, body=mapping)
+        actions = index_actions(articles, fields, args.index)
+
+        for ok, result in streaming_bulk(
+            client, actions, chunk_size=100, raise_on_error=False
+        ):
+            if ok:
+                indexed += 1
+            else:
+                failed += 1
+                item = result["index"]
+                print("Failed article:", item.get("_id"), item.get("error"))
+
+        client.indices.refresh(index=args.index)
+
+    print("Index:", args.index)
+    print("Articles indexed:", indexed)
+    print("Articles failed:", failed)
+
+    if failed:
+        raise SystemExit(1)
+
+
+if __name__ == "__main__":
+    main()
