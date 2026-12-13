@@ -1,6 +1,6 @@
 import csv
 from pathlib import Path
-
+from collections import Counter
 import geonamescache
 
 database = geonamescache.GeonamesCache()
@@ -98,3 +98,40 @@ def extract_geographic(doc):
             })
 
     return results
+
+def choose_geopoint(article):
+    dateline = article.get("dateline")
+
+    if dateline:
+        city = dateline.split(",")[0].strip()
+        location = city_location(city)
+
+        if location:
+            return location, "dateline"
+
+    body = article.get("body")
+
+    if body:
+        from .temporal import nlp
+
+        places = extract_geographic(nlp(body))
+        locations = []
+
+        for place in places:
+            loc = place["location"]
+            locations.append((loc["lat"], loc["lon"]))
+
+        if locations:
+            lat, lon = Counter(locations).most_common(1)[0][0]
+            return {"lat": lat, "lon": lon}, "body"
+
+    places = article.get("places")
+
+    if places:
+        name = places[0].replace("-", " ")
+        location = country_location(name)
+
+        if location:
+            return location, "places"
+
+    return None, "none"
