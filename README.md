@@ -138,3 +138,57 @@ Tasks 1 and 2 have been implemented and validated. The next phase is Elasticsear
 - **Course:** Information Retrieval
 - **Instructor:** Dr. Hamed Abdelhaq
 - **Semester:** Fall 2026–2027
+
+## Task 3 — Elasticsearch Mapping and Settings
+
+`config/index.json` defines the Reuters index mapping and the analyzers for
+article content and title autocomplete. Start Elasticsearch with Docker Compose.
+The default host port is `9200`. If that port is already in use, set
+`ELASTICSEARCH_PORT` before starting the service.
+
+```powershell
+$env:ELASTICSEARCH_PORT = '9201'
+docker compose -p reuters-task3-mohammad up -d elasticsearch
+(Invoke-RestMethod 'http://127.0.0.1:9201').version.number
+Invoke-RestMethod 'http://127.0.0.1:9201/_cluster/health' |
+    Select-Object status, number_of_nodes
+```
+
+The Task 3 check returned Elasticsearch `9.5.7`, `green` status, and one node.
+Both analyzers were checked with `_analyze` on a temporary index:
+
+| Field | Test input | Observed tokens |
+| --- | --- | --- |
+| `content` | `Showers continued throughout the week in <b>Bahia</b>` | `shower continu throughout week bahia` |
+| `title.autocomplete` | `Cocoa` | `coc coco cocoa` |
+
+## Task 4 — Document Indexing
+
+Complete the setup and enrichment steps first. The indexer reads
+`data/enriched/reuters.jsonl`, selects a representative geopoint when available,
+generates a 384-dimensional embedding, and sends documents to Elasticsearch in
+batches. Use a new index name for each run. The indexer stops at index creation
+if the name already exists.
+
+Run a five-article check first. The commands below use Elasticsearch on `9200`.
+If your service is running on `9201`, change `$esUrl` accordingly.
+
+```powershell
+$esUrl = 'http://127.0.0.1:9200'
+$testIndex = 'reuters-task4-test-' + (Get-Date -Format 'yyyyMMddHHmmss')
+python -m reuters_search.indexer --url $esUrl --index $testIndex --limit 5
+(Invoke-RestMethod "$esUrl/$testIndex/_count").count
+```
+
+Run the full collection with a separate index name:
+
+```powershell
+$fullIndex = 'reuters-task4-full-' + (Get-Date -Format 'yyyyMMddHHmmss')
+python -m reuters_search.indexer --url $esUrl --index $fullIndex
+(Invoke-RestMethod "$esUrl/$fullIndex/_count").count
+```
+
+| Run on Elasticsearch 9.5.1 | Indexed | Failed | Elasticsearch `_count` |
+| --- | ---: | ---: | ---: |
+| Five-article check | 5 | 0 | 5 |
+| Full Reuters collection | 21,578 | 0 | 21,578 |
