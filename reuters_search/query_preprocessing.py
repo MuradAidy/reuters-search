@@ -2,8 +2,14 @@ import re
 from calendar import monthrange
 from datetime import date
 
-from .extractors.geographic import cities, city_location, countries, country_location
-from .extractors.temporal import MONTHS, extract_temporal
+from .extractors.geographic import (
+    cities,
+    city_location,
+    countries,
+    country_location,
+    region_location,
+)
+from .extractors.temporal import MONTHS, extract_temporal, last_week_of_month
 
 
 def clean_text(value):
@@ -34,6 +40,10 @@ def normalize_time(value, reference_date=None):
     if not value:
         return None
 
+    last_week = last_week_of_month(value)
+    if last_week:
+        return {"start": last_week["value"], "end": last_week["end"]}
+
     if re.fullmatch(r"\d{4}(?:-\d{2}(?:-\d{2})?)?", value):
         return date_range(value)
 
@@ -58,6 +68,10 @@ def normalize_time(value, reference_date=None):
 def normalize_place(value):
     if not value:
         return None
+
+    point = region_location(value)
+    if point is not None:
+        return point
 
     city, separator, country = value.partition(",")
     if separator:

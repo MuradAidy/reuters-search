@@ -33,6 +33,14 @@ for city in database.get_cities().values():
     cities.setdefault(city["name"].lower(), []).append(city)
 
 
+def region_location(name):
+    if name.strip().lower() == "persian gulf":
+        # Representative point from GeoNames record 235616 (CC BY 4.0).
+        # https://www.geonames.org/235616/persian-gulf.html
+        return {"lat": 27.0, "lon": 51.0}
+    return None
+
+
 def country_location(name):
     return locations.get(countries.get(name.lower()))
 
@@ -89,7 +97,9 @@ def extract_geographic(doc):
         elif name == "bahia":
             location = {"lat": -12.29, "lon": -41.70}
         else:
-            location = city_location(name, code)
+            location = region_location(name)
+            if location is None:
+                location = city_location(name, code)
 
         if location:
             results.append({
