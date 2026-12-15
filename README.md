@@ -2,7 +2,7 @@
 
 ## Overview
 
-Information Retrieval course project that aims to build a search engine over the Reuters-21578 dataset using lexical, semantic, temporal, and geographic retrieval techniques.
+An Information Retrieval course project that implements a search engine over the Reuters-21578 dataset using lexical, semantic, temporal, and geographic retrieval techniques.
 
 ## Dataset
 
@@ -21,6 +21,10 @@ Information Retrieval course project that aims to build a search engine over the
 - spaCy
 - Dateparser
 - GeoNamesCache
+- Sentence Transformers
+- FastAPI
+- HTML, CSS and JavaScript
+- Leaflet and Chart.js
 
 ## Project Structure
 
@@ -38,11 +42,17 @@ reuters-search/
 │   │   ├── geographic.py
 │   │   └── temporal.py
 │   ├── web/
+│   │   ├── index.html
+│   │   ├── script.js
+│   │   └── style.css
+│   ├── analytics.py
 │   ├── api.py
+│   ├── autocomplete.py
 │   ├── embeddings.py
 │   ├── enrich.py
 │   ├── indexer.py
 │   ├── parser.py
+│   ├── query.py
 │   └── search.py
 ├── .gitignore
 ├── docker-compose.yml
@@ -50,29 +60,77 @@ reuters-search/
 └── README.md
 ```
 
-## Installation
+## Installation and Setup
+
+### 1. Install Dependencies
+
+Python 3.10 or later and Docker are required.
 
 ```bash
 pip install -r requirements.txt
 python -m spacy download en_core_web_lg
 ```
 
-Place the Reuters-21578 SGML files inside the `data/` directory.
+### 2. Prepare the Dataset
 
-## Task 1 — Collection Parsing
+Download Reuters-21578, Distribution 1.0, and place the 22 SGML files inside the `data/` directory.
 
-- Parse SGML files using BeautifulSoup.
-- Extract article content and metadata.
-- Normalize publication dates.
-- Handle missing fields and invalid characters.
+### 3. Start Elasticsearch
 
-### Execution
+```bash
+docker compose up -d
+```
+
+Elasticsearch is available at:
+
+http://localhost:9200
+
+### 4. Parse the Collection
 
 ```bash
 python -m reuters_search.parser
 ```
 
-### Results
+### 5. Enrich the Articles
+
+```bash
+python -m reuters_search.enrich
+```
+
+Generated file:
+
+```text
+data/enriched/reuters.jsonl
+```
+
+### 6. Index the Articles
+
+```bash
+python -m reuters_search.indexer --index reuters
+```
+
+To rebuild an existing index:
+
+```bash
+python -m reuters_search.indexer --index reuters --recreate
+```
+
+The `--recreate` option deletes the existing index before rebuilding it.
+
+### 7. Run the Application
+
+```bash
+python -m uvicorn reuters_search.api:app --reload
+```
+
+- Web Interface: http://localhost:8000/web/
+- API Documentation: http://localhost:8000/docs
+
+## Task 1 — Collection Parsing
+
+- Parse SGML files and extract article metadata.
+- Normalize publication dates.
+- Handle missing fields and invalid characters.
 
 | Metric | Count |
 |---|---:|
@@ -87,51 +145,151 @@ python -m reuters_search.parser
 - Extract and normalize temporal expressions.
 - Handle relative dates and date ranges.
 - Extract geographic entities using spaCy.
-- Convert place names into coordinates using offline geocoding.
+- Convert place names into geographic coordinates.
 - Resolve ambiguous city names using country context.
-- Combine temporal and geographic results into enriched articles.
 
-### Execution
+All 21,578 articles were processed and saved in JSONL format.
 
-```bash
-python -m reuters_search.enrich
-```
+## Task 3 — Elasticsearch Mapping and Settings
 
-### Output
+The index configuration is defined in `config/index.json`.
 
-```text
-data/enriched/reuters.jsonl
-```
+- Custom content analyzer with English stemming and stop-word removal.
+- Edge N-gram analyzer for title autocomplete.
+- Nested fields for authors and extracted expressions.
+- Date and geographic point fields.
+- 384-dimensional dense vectors with cosine similarity.
 
-### Results
+## Task 4 — Document Indexing
+
+- Bulk indexing with a configured batch size of 500.
+- Semantic embeddings using `all-MiniLM-L6-v2`.
+- Geographic point selection based on dateline, article content, and Reuters place labels.
+- Support for index recreation and failure logging.
 
 | Metric | Count |
 |---|---:|
-| Processed articles | 21,578 |
-| Unique article IDs | 21,578 |
-| Articles with enrichment fields | 21,578 |
+| Indexed articles | 21,578 |
+| Failed articles | 0 |
+| Articles with embeddings | 21,578 |
+| Articles with geographic points | 19,183 |
 
-All articles were successfully processed, and sample temporal and geographic extraction tests passed.
+## Task 5 — Search Engine and Analytics
 
-Geographic coverage and ambiguity resolution have limitations that will be evaluated in Task 6.
+### Search Features
+
+- Title autocomplete with typo tolerance.
+- BM25 lexical search.
+- Semantic similarity search.
+- Temporal and geographic scoring.
+- Hybrid search.
+- Geographic aggregation and interactive map.
+- Daily article histogram with text, time, and place filtering.
+
+### Ranking Configuration
+
+| Parameter | Value |
+|---|---:|
+| Title boost | 3 |
+| Semantic weight | 10 |
+| Temporal weight | 15 |
+| Geographic weight | 15 |
+| Temporal scale | 7 days |
+| Geographic scale | 500 km |
+
+### Search Variants
+
+| Mode | Signals |
+|---|---|
+| `bm25` | Lexical |
+| `bm25_semantic` | Lexical and semantic |
+| `bm25_time_geo` | Lexical, temporal and geographic |
+| `hybrid` | All four signals |
+
+### API Endpoints
+
+| Endpoint | Description |
+|---|---|
+| `/autocomplete` | Title suggestions |
+| `/search` | Ranked article retrieval |
+| `/georeferences` | Geographic statistics |
+| `/histogram` | Daily article distribution |
+| `/web/` | Search interface |
+| `/docs` | API documentation |
+
+## Task 6 — Evaluation
+
+The evaluation includes:
+
+- Geographic extraction evaluation on 500 randomly selected articles.
+- Temporal extraction evaluation on 50 articles.
+- Retrieval evaluation using 15 test queries.
+- Top-20 result pooling across four search variants.
+- Relevance judgments and error analysis.
+
+### Geographic Evaluation
+
+| Metric | Result |
+|---|---:|
+| Precision | 0.6622 |
+| Recall | 0.4231 |
+| F1-score | 0.5163 |
+
+### Preliminary Temporal Evaluation
+
+| Metric | Result |
+|---|---:|
+| Expected expressions | 103 |
+| Detected expressions | 68 |
+| Correct normalizations | 50 |
+| Detection recall | 0.6602 |
+| Normalization accuracy | 0.7353 |
+
+### Preliminary Retrieval Evaluation
+
+| Search Mode | P@10 | MAP | nDCG@10 |
+|---|---:|---:|---:|
+| BM25 | 0.8467 | 0.6295 | 0.6270 |
+| BM25 + Semantic | 0.8400 | 0.6423 | 0.6300 |
+| BM25 + Time + Geo | 0.9467 | 0.7299 | 0.7959 |
+| Hybrid | 0.9467 | 0.7371 | 0.7913 |
+
+The hybrid search achieved the highest MAP and shared the highest Precision@10. Temporal and geographic search achieved the highest nDCG@10.
+
+Temporal annotations and retrieval relevance judgments were prepared with AI assistance and require human validation before the results are considered final.
+
+### Running the Evaluation
+
+Once the evaluation scripts and annotated CSV files are available:
+
+```bash
+python -m evaluation.geographic_eval
+python -m evaluation.temporal_metrics
+python -m evaluation.retrieval_metrics
+```
+
+## Limitations
+
+- Geographic ambiguity and historical country names.
+- Incomplete geographic coverage.
+- Incorrect normalization of some temporal expressions.
+- Ranking limitations for ambiguous and location-specific queries.
+- Internet access is required for initial model downloads and external map and chart resources.
 
 ## Project Roadmap
 
-- [x] Task 1 — Collection Parsing and Data Cleaning
+- [x] Task 1 — Collection Parsing
 - [x] Task 2 — Temporal and Geographic Extraction
-- [ ] Task 3 — Elasticsearch Mapping and Settings
-- [ ] Task 4 — Document Indexing
-- [ ] Task 5 — Query Processing and Analytics
-- [ ] Task 6 — Evaluation and Error Analysis
+- [x] Task 3 — Elasticsearch Mapping and Settings
+- [x] Task 4 — Document Indexing
+- [x] Task 5 — Search Engine and Analytics
+- [ ] Task 6 — Evaluation Implementation and Error Analysis
+- [ ] Final Human Validation
 
 ## Team
 
 - **Murad Hisham Aydi** — Student ID: 12429903
 - **Mohammad Nael Daragmeh** — Student ID: 12429816
-
-## Project Status
-
-Tasks 1 and 2 have been implemented and validated. The next phase is Elasticsearch mapping and configuration.
 
 ## Academic Information
 
@@ -139,56 +297,4 @@ Tasks 1 and 2 have been implemented and validated. The next phase is Elasticsear
 - **Instructor:** Dr. Hamed Abdelhaq
 - **Semester:** Fall 2026–2027
 
-## Task 3 — Elasticsearch Mapping and Settings
-
-`config/index.json` defines the Reuters index mapping and the analyzers for
-article content and title autocomplete. Start Elasticsearch with Docker Compose.
-The default host port is `9200`. If that port is already in use, set
-`ELASTICSEARCH_PORT` before starting the service.
-
-```powershell
-$env:ELASTICSEARCH_PORT = '9201'
-docker compose -p reuters-task3-mohammad up -d elasticsearch
-(Invoke-RestMethod 'http://127.0.0.1:9201').version.number
-Invoke-RestMethod 'http://127.0.0.1:9201/_cluster/health' |
-    Select-Object status, number_of_nodes
-```
-
-The Task 3 check returned Elasticsearch `9.5.7`, `green` status, and one node.
-Both analyzers were checked with `_analyze` on a temporary index:
-
-| Field | Test input | Observed tokens |
-| --- | --- | --- |
-| `content` | `Showers continued throughout the week in <b>Bahia</b>` | `shower continu throughout week bahia` |
-| `title.autocomplete` | `Cocoa` | `coc coco cocoa` |
-
-## Task 4 — Document Indexing
-
-Complete the setup and enrichment steps first. The indexer reads
-`data/enriched/reuters.jsonl`, selects a representative geopoint when available,
-generates a 384-dimensional embedding, and sends documents to Elasticsearch in
-batches. Use a new index name for each run. The indexer stops at index creation
-if the name already exists.
-
-Run a five-article check first. The commands below use Elasticsearch on `9200`.
-If your service is running on `9201`, change `$esUrl` accordingly.
-
-```powershell
-$esUrl = 'http://127.0.0.1:9200'
-$testIndex = 'reuters-task4-test-' + (Get-Date -Format 'yyyyMMddHHmmss')
-python -m reuters_search.indexer --url $esUrl --index $testIndex --limit 5
-(Invoke-RestMethod "$esUrl/$testIndex/_count").count
-```
-
-Run the full collection with a separate index name:
-
-```powershell
-$fullIndex = 'reuters-task4-full-' + (Get-Date -Format 'yyyyMMddHHmmss')
-python -m reuters_search.indexer --url $esUrl --index $fullIndex
-(Invoke-RestMethod "$esUrl/$fullIndex/_count").count
-```
-
-| Run on Elasticsearch 9.5.1 | Indexed | Failed | Elasticsearch `_count` |
-| --- | ---: | ---: | ---: |
-| Five-article check | 5 | 0 | 5 |
-| Full Reuters collection | 21,578 | 0 | 21,578 |
+This project was developed for academic purposes. AI-assisted development and annotation tools were used during implementation and evaluation.
