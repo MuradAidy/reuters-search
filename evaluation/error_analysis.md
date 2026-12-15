@@ -1,17 +1,64 @@
+
 # Error Analysis
 
 ## Q9 — Oil Production, May 1987, Saudi Arabia
 
-The hybrid system achieved a Precision@10 of 0.60 and an nDCG@10 of 0.5552. Some retrieved articles discussed vegetable oil rather than petroleum production. Other results concerned countries outside Saudi Arabia or different publication dates. This suggests limitations in semantic disambiguation and the balance between textual, temporal, and geographic signals.
+The hybrid system achieved a Precision@10 of 0.50,
+an AP of 0.3218, and an nDCG@10 of 0.4858.
+
+Some retrieved articles discussed vegetable oil
+rather than petroleum production. Other results
+concerned different countries or publication dates.
+
+These results highlight limitations in semantic
+disambiguation and the balance between textual,
+temporal, and geographic signals.
 
 ## Q12 — Bank Profits, Canada
 
-Although Precision@10 reached 1.00, only two of the top ten articles were judged fully relevant. Several results discussed banks in other countries. The hybrid system achieved a lower MAP than BM25, suggesting that geographic scoring did not sufficiently improve the ranking of Canadian banking articles.
+The hybrid system achieved a Precision@10 of 1.00,
+an AP of 0.7143, and an nDCG@10 of 0.6574.
+
+Although all top ten results were at least partially
+relevant, several articles discussed banks outside
+Canada.
+
+Both BM25 and the hybrid system achieved the same
+AP and nDCG@10 scores, suggesting that additional
+ranking signals did not improve retrieval
+performance for this query.
 
 ## Q15 — 20 October 1987, New York
 
-The hybrid system achieved a Precision@10 of 0.70 and an nDCG@10 of 0.6253. Several retrieved articles matched the requested date but concerned Japan or other locations. Without textual keywords, the system relied entirely on temporal and geographic scoring. The results suggest that geographic approximation or insufficient geographic discrimination may have affected ranking quality.
+The hybrid system achieved a Precision@10 of 0.60,
+an AP of 0.4869, and an nDCG@10 of 0.6526.
+
+Several retrieved articles matched the requested
+date but concerned Japan or other locations.
+
+Without textual keywords, the hybrid system relied
+on temporal and geographic scoring for relevance.
+
+Geographic approximation and insufficient geographic
+discrimination may have affected ranking quality.
 
 ## Conclusion
 
-The hybrid system improved overall retrieval performance compared with BM25. However, geographic ambiguity, semantic ambiguity, and the balance between ranking signals remain limitations. These findings are based on the proposed relevance judgments and require human validation before final reporting.
+The hybrid system improved overall retrieval
+performance compared with BM25.
+
+Relative improvements were approximately:
+
+- Precision@10: 9.60%
+- MAP: 14.81%
+- nDCG@10: 26.93%
+
+The hybrid system achieved the highest MAP (0.7157),
+while BM25 with temporal and geographic scoring
+achieved the highest nDCG@10 (0.7162).
+
+Geographic ambiguity, semantic ambiguity, and the
+balance between ranking signals remain limitations.
+
+These findings are based on 429 manually reviewed
+relevance judgments across 15 queries.

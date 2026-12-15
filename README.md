@@ -235,24 +235,26 @@ The evaluation includes:
 | Recall | 0.4231 |
 | F1-score | 0.5163 |
 
-### Preliminary Temporal Evaluation
+### Temporal Evaluation
 
 | Metric | Result |
 |---|---:|
-| Expected expressions | 103 |
+| Evaluated articles | 50 |
+| Expected expressions | 113 |
 | Detected expressions | 68 |
 | Correct normalizations | 50 |
-| Detection recall | 0.6602 |
+| Detection recall | 0.6018 |
 | Normalization accuracy | 0.7353 |
+| Overall correctness | 0.4425 |
 
-### Preliminary Retrieval Evaluation
+### Retrieval Evaluation
 
 | Search Mode | P@10 | MAP | nDCG@10 |
 |---|---:|---:|---:|
-| BM25 | 0.8467 | 0.6295 | 0.6270 |
-| BM25 + Semantic | 0.8400 | 0.6423 | 0.6300 |
-| BM25 + Time + Geo | 0.9467 | 0.7299 | 0.7959 |
-| Hybrid | 0.9467 | 0.7371 | 0.7913 |
+| BM25 | 0.8333 | 0.6234 | 0.5614 |
+| BM25 + Semantic | 0.8333 | 0.6284 | 0.5691 |
+| BM25 + Time + Geo | 0.9133 | 0.7126 | 0.7162 |
+| Hybrid | 0.9133 | 0.7157 | 0.7126 |
 
 The hybrid search achieved the highest MAP and shared the highest Precision@10. Temporal and geographic search achieved the highest nDCG@10.
 

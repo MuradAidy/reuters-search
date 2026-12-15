@@ -19,7 +19,7 @@ async function getData(url) {
 }
 
 
-async function autocomplete() {
+async function loadSuggestions() {
     const text = document.getElementById("text").value;
     const list = document.getElementById("suggestions");
 
