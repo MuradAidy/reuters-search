@@ -1,7 +1,6 @@
 import calendar
 import re
 from datetime import datetime, timedelta
-
 import dateparser
 import spacy
 
@@ -15,22 +14,21 @@ for i in range(1, 13):
 
 MONTHS["sept"] = 9
 
-month_names = "|".join(MONTHS)
-
-early_pattern = rf"\bearly\s+({month_names})\b"
-week_pattern = rf"\b(?:the\s+)?week\s+ended\s+({month_names})\.?\s+(\d{{1,2}})\b"
+months = "|".join(MONTHS)
+early_pattern = rf"\bearly\s+({months})\b"
+week_pattern = rf"\b(?:the\s+)?week\s+ended\s+({months})\.?\s+(\d{{1,2}})\b"
 
 
 def extract_temporal(text, publication_date):
     if not text:
         return []
 
-    article_date = datetime.fromisoformat(publication_date)
+    base = datetime.fromisoformat(publication_date)
     results = []
 
     for match in re.finditer(early_pattern, text, re.IGNORECASE):
         month = MONTHS[match.group(1).lower()]
-        date = article_date.replace(month=month, day=5)
+        date = base.replace(month=month, day=5)
 
         results.append({
             "text": match.group(),
@@ -44,7 +42,7 @@ def extract_temporal(text, publication_date):
         day = int(match.group(2))
 
         try:
-            end = article_date.replace(month=month, day=day)
+            end = base.replace(month=month, day=day)
         except ValueError:
             continue
 
@@ -62,33 +60,28 @@ def extract_temporal(text, publication_date):
         if entity.label_ != "DATE":
             continue
 
-        expression = entity.text.lower().strip().rstrip(".")
+        name = entity.text.lower().strip().rstrip(".")
 
-        if expression in MONTHS:
-            value = f"{article_date.year}-{MONTHS[expression]:02d}"
+        if name in MONTHS:
+            value = f"{base.year}-{MONTHS[name]:02d}"
 
-        elif expression == "last year":
-            value = str(article_date.year - 1)
+        elif name in ["last year", "this year", "next year"]:
+            years = {"last year": -1, "this year": 0, "next year": 1}
+            value = str(base.year + years[name])
 
-        elif expression == "this year":
-            value = str(article_date.year)
-
-        elif expression == "next year":
-            value = str(article_date.year + 1)
-
-        elif expression.isdigit():
-            if len(expression) != 4:
+        elif name.isdigit():
+            if len(name) != 4:
                 continue
-            value = expression
+            value = name
 
         else:
             parsed = dateparser.parse(
                 entity.text,
                 languages=["en"],
-                settings={"RELATIVE_BASE": article_date}
+                settings={"RELATIVE_BASE": base}
             )
 
-            if parsed is None:
+            if not parsed:
                 continue
 
             value = parsed.date().isoformat()

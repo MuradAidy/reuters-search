@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Reuters Search Engine</title>
+
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+
+<body>
+
+    <h1>Reuters Search Engine</h1>
+    <p>Search by text, time and location</p>
+
+    <section>
+        <input id="text" placeholder="Search keywords"
+               list="suggestions" oninput="autocomplete()">
+
+        <datalist id="suggestions"></datalist>
+
+        <input id="time" placeholder="Time: February 1987">
+        <input id="place" placeholder="Location: Brazil">
+
+        <button onclick="search()">Search</button>
+    </section>
+
+    <p id="status"></p>
+
+    <section>
+        <h2>Search Results</h2>
+        <div id="results"></div>
+    </section>
+
+    <section>
+        <h2>Top 10 Georeferences</h2>
+        <button onclick="loadPlaces()">Show Places</button>
+
+        <div id="map"></div>
+
+        <h3>Extracted Places</h3>
+        <div id="places"></div>
+
+        <h3>Reuters Places</h3>
+        <div id="reutersPlaces"></div>
+    </section>
+
+    <section>
+        <h2>Temporal Histogram</h2>
+        <button onclick="loadHistogram()">Show Histogram</button>
+        <canvas id="histogram"></canvas>
+    </section>
+
+    <script src="script.js"></script>
+
+</body>
+</html>

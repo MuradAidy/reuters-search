@@ -9,12 +9,14 @@ MODES = ["bm25", "bm25_semantic", "bm25_time_geo", "hybrid"]
 def build_query(text="", date=None, location=None, mode="hybrid"):
     query = {"match_all": {}}
     functions = []
-
+    
     if text:
-        query = {"multi_match": {
-            "query": text,
-            "fields": ["title^3", "content"]
-        }}
+       query = {"multi_match": {
+        "query": text,
+        "fields": ["title^3", "content"],
+        "type": "cross_fields",
+        "operator": "and"
+    }}
 
     if text and mode in ["bm25_semantic", "hybrid"]:
         functions.append({
@@ -25,13 +27,14 @@ def build_query(text="", date=None, location=None, mode="hybrid"):
                     "params": {"v": generate_embedding(text)}
                 }
             },
-            "weight": 2
+            "weight": 10
         })
 
     if mode in ["bm25_time_geo", "hybrid"]:
         if date:
             functions.append({
-                "gauss": {"date": {"origin": date, "scale": "7d"}}
+                "gauss": {"date": {"origin": date, "scale": "7d"}},
+                "weight": 15
             })
 
         if location:
@@ -40,7 +43,8 @@ def build_query(text="", date=None, location=None, mode="hybrid"):
                 "gauss": {"geopoint": {
                     "origin": location,
                     "scale": "500km"
-                }}
+                }},
+                "weight": 15
             })
 
     if functions:

@@ -29,8 +29,8 @@ def prepare_document(article, fields):
     if not article.get("id"):
         raise ValueError("Article is missing its Reuters ID")
 
-    # The strict mapping only accepts fields defined in config/index.json.
     document = {}
+
     for key, value in article.items():
         if key in fields:
             document[key] = value
@@ -46,18 +46,20 @@ def prepare_document(article, fields):
 def index_actions(articles, fields, index_name):
     for article in articles:
         document = prepare_document(article, fields)
+
         yield {
             "_index": index_name,
             "_id": document["id"],
-            "_source": document,
+            "_source": document
         }
 
 
 def main():
-    parser = argparse.ArgumentParser(description="Index enriched Reuters articles")
-    parser.add_argument("--index", required=True, help="Name of a new index")
+    parser = argparse.ArgumentParser()
+    parser.add_argument("--index", required=True)
     parser.add_argument("--url", default="http://127.0.0.1:9200")
-    parser.add_argument("--limit", type=int, help="Index only the first N articles")
+    parser.add_argument("--limit", type=int)
+    parser.add_argument("--recreate", action="store_true")
     args = parser.parse_args()
 
     if args.limit is not None and args.limit < 1:
@@ -67,6 +69,7 @@ def main():
     fields = set(mapping["mappings"]["properties"])
 
     articles = read_enriched_articles(INPUT_FILE)
+
     if args.limit is not None:
         articles = islice(articles, args.limit)
 
@@ -74,11 +77,18 @@ def main():
     failed = 0
 
     with Elasticsearch(args.url, request_timeout=60) as client:
+
+        if client.indices.exists(index=args.index):
+            if args.recreate:
+                client.indices.delete(index=args.index)
+            else:
+                parser.error("Index exists. Use --recreate")
+
         client.indices.create(index=args.index, body=mapping)
         actions = index_actions(articles, fields, args.index)
 
         for ok, result in streaming_bulk(
-            client, actions, chunk_size=100, raise_on_error=False
+            client, actions, chunk_size=500, raise_on_error=False
         ):
             if ok:
                 indexed += 1
@@ -88,6 +98,7 @@ def main():
                 print("Failed article:", item.get("_id"), item.get("error"))
 
         client.indices.refresh(index=args.index)
+        print("Final count:", client.count(index=args.index)["count"])
 
     print("Index:", args.index)
     print("Articles indexed:", indexed)
