@@ -1,7 +1,16 @@
-from fastapi import FastAPI, HTTPException
+from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
+from pathlib import Path
+from fastapi.staticfiles import StaticFiles
 
-from .search import search_articles, MODES
+from .search import search_articles
+from .autocomplete import autocomplete
+from .query import process_query
+from .analytics import (
+    top_georeferences,
+    top_reuters_places,
+    temporal_histogram
+)
 
 app = FastAPI(title="Reuters Search Engine")
 
@@ -18,41 +27,34 @@ def home():
     return {"message": "Reuters Search API"}
 
 
+@app.get("/autocomplete")
+def suggestions(text: str = ""):
+    return autocomplete(text)
+
+
 @app.get("/search")
-def search(
-    text: str = "",
-    date: str = "",
-    lat: float = None,
-    lon: float = None,
-    mode: str = "hybrid",
-    size: int = 10
-):
-    if mode not in MODES:
-        raise HTTPException(
-            status_code=400,
-            detail="Invalid search mode"
-        )
+def search(text: str = "", time: str = "", place: str = ""):
+    text, date, location = process_query(text, time, place)
 
-    if size < 1 or size > 100:
-        raise HTTPException(
-            status_code=400,
-            detail="Size must be between 1 and 100"
-        )
+    return search_articles(text, date, location)
 
-    location = None
 
-    if lat is not None and lon is not None:
-        location = {"lat": lat, "lon": lon}
-
-    results = search_articles(
-        text=text,
-        date=date or None,
-        location=location,
-        mode=mode,
-        size=size
-    )
-
+@app.get("/georeferences")
+def georeferences():
     return {
-        "count": len(results),
-        "results": results
+        "extracted": top_georeferences(),
+        "reuters": top_reuters_places()
     }
+
+
+@app.get("/histogram")
+def histogram(text: str = "", time: str = "", place: str = ""):
+    return temporal_histogram(text, time, place)
+
+web_folder = Path(__file__).parent / "web"
+
+app.mount(
+    "/web",
+    StaticFiles(directory=web_folder, html=True),
+    name="web"
+)

@@ -1,0 +1,149 @@
+let chart;
+let markers;
+
+const map = L.map("map").setView([25, 0], 2);
+
+L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png", {
+    attribution: "&copy; OpenStreetMap contributors"
+}).addTo(map);
+
+
+async function getData(url) {
+    const response = await fetch(url);
+
+    if (!response.ok) {
+        throw new Error("Request failed");
+    }
+
+    return await response.json();
+}
+
+
+async function autocomplete() {
+    const text = document.getElementById("text").value;
+    const list = document.getElementById("suggestions");
+
+    list.replaceChildren();
+
+    if (text.length < 3) return;
+
+    try {
+        const titles = await getData(
+            "/autocomplete?text=" + encodeURIComponent(text)
+        );
+
+        for (const title of titles) {
+            const option = document.createElement("option");
+            option.value = title;
+            list.appendChild(option);
+        }
+    } catch {
+        list.replaceChildren();
+    }
+}
+
+
+async function search() {
+    const params = new URLSearchParams({
+        text: document.getElementById("text").value,
+        time: document.getElementById("time").value,
+        place: document.getElementById("place").value
+    });
+
+    const results = document.getElementById("results");
+    const status = document.getElementById("status");
+
+    status.textContent = "Searching...";
+    results.replaceChildren();
+
+    try {
+        const articles = await getData("/search?" + params);
+
+        for (const article of articles) {
+            const item = document.createElement("article");
+
+            const title = document.createElement("h3");
+            title.textContent = article.title || "No title";
+
+            const info = document.createElement("p");
+            info.textContent = article.date + " | Score: " + article.score;
+
+            const content = document.createElement("p");
+            content.textContent = article.content || "";
+
+            item.append(title, info, content);
+            results.appendChild(item);
+        }
+
+        status.textContent = articles.length + " results";
+    } catch {
+        status.textContent = "Search failed. Check Elasticsearch.";
+    }
+}
+
+
+async function loadPlaces() {
+    try {
+        const data = await getData("/georeferences");
+
+        const places = document.getElementById("places");
+        const reuters = document.getElementById("reutersPlaces");
+
+        places.replaceChildren();
+        reuters.replaceChildren();
+
+        if (markers) map.removeLayer(markers);
+
+        markers = L.layerGroup().addTo(map);
+
+        for (const item of data.extracted) {
+            const row = document.createElement("p");
+            row.textContent = item.place + ": " + item.count;
+            places.appendChild(row);
+
+            if (item.location) {
+                L.marker([
+                    item.location.lat,
+                    item.location.lon
+                ]).addTo(markers);
+            }
+        }
+
+        for (const item of data.reuters) {
+            const row = document.createElement("p");
+            row.textContent = item.key + ": " + item.doc_count;
+            reuters.appendChild(row);
+        }
+    } catch {
+        alert("Could not load geographic data.");
+    }
+}
+
+
+async function loadHistogram() {
+    const params = new URLSearchParams({
+        text: document.getElementById("text").value,
+        time: document.getElementById("time").value,
+        place: document.getElementById("place").value
+    });
+
+    try {
+        const data = await getData("/histogram?" + params);
+
+        if (chart) chart.destroy();
+
+        chart = new Chart(document.getElementById("histogram"), {
+            type: "bar",
+            data: {
+                labels: data.map(item => item.date),
+                datasets: [{
+                    label: "Articles per day",
+                    data: data.map(item => item.count),
+                    backgroundColor: "#365975"
+                }]
+            }
+        });
+    } catch {
+        alert("Could not load histogram.");
+    }
+}
