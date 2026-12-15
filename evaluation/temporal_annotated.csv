@@ -354,7 +354,7 @@ June 15 and the June 30 closing date has been changed to July
  May 1350      bid
  Jul 1365      bid
  Sales at call nil accumulative total nil
- quiet","[{""text"": ""APR 7"", ""value"": ""1987-04-07""}]"
+ quiet","[{""text"": ""APR 7"", ""value"": ""1987-04-07""}, {""text"": ""May"", ""value"": ""1987-05""}, {""text"": ""Jul"", ""value"": ""1987-07""}, {""text"": ""Sep"", ""value"": ""1987-09""}, {""text"": ""Dec"", ""value"": ""1987-12""}, {""text"": ""Mar"", ""value"": ""1988-03""}, {""text"": ""May"", ""value"": ""1988-05""}, {""text"": ""Jul"", ""value"": ""1988-07""}]"
 7224,1987-03-19T12:11:39,"COCA-COLA, COLOR SYSTEMS IN 100-MLN-DLR VENTURE TO COLORIZE FILMS","COCA-COLA, COLOR SYSTEMS IN 100-MLN-DLR VENTURE TO COLORIZE FILMS",[]
 14720,1987-04-07T17:37:06,RED LION INNS L.P. BEGINS OFFERING,"Red Lion Inns L.P. said it began an
 initial public offering of 4.9 mln units priced at 20 dlrs a
@@ -451,7 +451,7 @@ shr
     Note continued: 1986 year excludes extraordinary loss of
 3,101,000 dlrs or 25 cts share, versus extraordinary loss of
 265,000 dlrs or two cts share
- Reuter","[{""text"": ""1986 year"", ""value"": ""1986""}]"
+ Reuter","[{""text"": ""1986 year"", ""value"": ""1986""}, {""text"": ""1986 qtr"", ""value"": ""1986""}]"
 7056,1987-03-19T08:56:16,BP SALE WAS IN UK 1987/88 BUDGET MATHS - TREASURY,"The U.K. Treasury said its 1987/88
 budget arithmetic which was unveiled on Tuesday ""took full
 account of likely proceeds"" from the sale of the government's
@@ -485,7 +485,7 @@ digest the BP and other privatisation issues sent the Financial
 Times/Stock Exchange 100 Share Index down 9.1 points by 1340
 GMT to 1997.5 from last night's close. At one point the index
 was as low as 1989.1, the sources said.
- REUTER","[{""text"": ""Tuesday"", ""value"": ""1987-03-17""}, {""text"": ""last night's"", ""value"": ""1987-03-18""}, {""text"": ""last November"", ""value"": ""1986-11""}, {""text"": ""yesterday's"", ""value"": ""1987-03-18""}]"
+ REUTER","[{""text"": ""Tuesday"", ""value"": ""1987-03-17""}, {""text"": ""last night's"", ""value"": ""1987-03-18""}, {""text"": ""last November"", ""value"": ""1986-11""}, {""text"": ""yesterday's"", ""value"": ""1987-03-18""}, {""text"": ""1987/88"", ""value"": ""1987"", ""end"": ""1988""}]"
 11030,1987-03-30T15:16:34,U.S. STEEL PRODUCTION ROSE 1.3 PCT IN WEEK,"Steel production rose
 1.3 pct to 1,696,000 short tons in the
 week ended March 28 from 1,675,000 short
@@ -507,7 +507,7 @@ THE AREAS OVER PAST 72 HOURS
 LONDRINA NIL, MARINGA NIL.
     SAO PAULO STATE: PRESIDENTE PRUDENTE O.6 MM, VOTUPORANGA
 12.0 MM, FRANCA 28.0 MM, CATANDUVA 10.0 MM, SAO CARLOS NIL, SAO
-SIMAO NIL. REUTER11:43/VB",[]
+SIMAO NIL. REUTER11:43/VB","[{""text"": ""PAST 72 HOURS"", ""value"": ""1987-03-06"", ""end"": ""1987-03-09""}]"
 12450,1987-04-02T06:20:55,LUFTHANSA ORDERS TWO AIRBUS 310S,"Deutsche Lufthansa AG <LHAG.F> said it
 has ordered two Airbus A-310-300s from the Airbus Industrie
 <ainp.Pa> consortium.
@@ -534,7 +534,7 @@ issue customer bills under the contract.
     AT and T said it is also using resources from Boeing Co
 <BA> and seven regional holding companies that were formerly
 Bell Operating Co's for work on the contract bid.
- Reuter","[{""text"": ""end of the year"", ""value"": ""1987""}]"
+ Reuter","[{""text"": ""end of the year"", ""value"": ""1987-12-31""}]"
 11764,1987-03-31T19:51:33,"Bank of Japan buys dollars around 146.30 yen, dealers say","Bank of Japan buys dollars around 146.30 yen, dealers say",[]
 11271,1987-03-31T08:50:10,THAILAND BUYS YUGOSLAV CRANES IN BARTER DEAL,"The Cabinet approved a plan for the
 Port Authority of Thailand to buy six gantry cranes from
@@ -627,7 +627,7 @@ in late 1988 or early 1989.
 completed just before next month's initial distribution to
 common shareholders, Continental added.
    
- Reuter","[{""text"": ""end of May"", ""value"": ""1987-05""}, {""text"": ""last year's"", ""value"": ""1986""}, {""text"": ""late 1988"", ""value"": ""1988""}, {""text"": ""early 1989"", ""value"": ""1989""}, {""text"": ""next month's"", ""value"": ""1987-05""}]"
+ Reuter","[{""text"": ""end of May"", ""value"": ""1987-05-31""}, {""text"": ""last year's"", ""value"": ""1986""}, {""text"": ""late 1988"", ""value"": ""1988""}, {""text"": ""early 1989"", ""value"": ""1989""}, {""text"": ""next month's"", ""value"": ""1987-05""}]"
 17572,1987-06-01T11:03:27,EC EUROBOND ISSUE REMAINS UNRESOLVED - DIPLOMATS,"European Community diplomats said the
 question of whether Eurobonds will fall under proposed EC rules
 requiring new securities issues in Community countries to be
@@ -712,4 +712,4 @@ CFC volume until no CFC gases are released into the air, he
 said. The U.S. Has already banned use of use CFCs in aerosols
 and Japan has asked for voluntary restraint, but both still use
 CFCs in industrial processes.
- REUTER","[{""text"": ""1987"", ""value"": ""1987""}, {""text"": ""this year"", ""value"": ""1987""}, {""text"": ""end of this year"", ""value"": ""1987""}, {""text"": ""later this month"", ""value"": ""1987-04""}]"
+ REUTER","[{""text"": ""1987"", ""value"": ""1987""}, {""text"": ""this year"", ""value"": ""1987""}, {""text"": ""end of this year"", ""value"": ""1987-12-31""}, {""text"": ""later this month"", ""value"": ""1987-04""}]"

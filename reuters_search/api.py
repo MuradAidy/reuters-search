@@ -2,6 +2,7 @@ from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
 from pathlib import Path
 from fastapi.staticfiles import StaticFiles
+from typing import Literal
 
 from .search import search_articles
 from .autocomplete import autocomplete
@@ -33,10 +34,20 @@ def suggestions(text: str = ""):
 
 
 @app.get("/search")
-def search(text: str = "", time: str = "", place: str = ""):
+def search(
+    text: str = "",
+    time: str = "",
+    place: str = "",
+    mode: Literal[
+        "bm25",
+        "bm25_semantic",
+        "bm25_time_geo",
+        "hybrid"
+    ] = "hybrid"
+):
     text, date, location = process_query(text, time, place)
 
-    return search_articles(text, date, location)
+    return search_articles(text, date, location, mode=mode)
 
 
 @app.get("/georeferences")

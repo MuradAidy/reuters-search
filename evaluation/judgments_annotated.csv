@@ -1,4 +1,4 @@
-﻿query_id,text,time,place,article_id,title,date,content,relevance
+query_id,text,time,place,article_id,title,date,content,relevance
 Q1,cocoa harvest,February 1987,Brazil,1,BAHIA COCOA REVIEW,1987-02-26T15:01:01,"Showers continued throughout the week in
 the Bahia cocoa zone, alleviating the drought since early
 January and improving prospects for the coming temporao,
@@ -556,7 +556,7 @@ of 6.03 mln.
 beans will be declared after the May 1 start of the temporao
 and thus the true size of the 1986/87 harvest may never be
 officially registered.
- Reuter",1
+ Reuter",2
 Q1,cocoa harvest,February 1987,Brazil,4564,LIVE CATTLE RALLY AS LOCKOUT AT MEAT PLANT ENDS,1987-03-12T17:03:19,"Live cattle futures posted a robust
 rally today after a major beef packing company said it would
 end a lockout at its slaughtering plant in Dakota City, Neb.
@@ -675,7 +675,7 @@ trade surplus to 18 billion dlrs in 1986 from 21.5 billion in
     The UAE suffered a 19.5 pct drop in gross domestic product
 to 77.6 billion dirhams last year from 96.4 billion in 1985, it
 added.
- REUTER",1
+ REUTER",2
 Q2,oil prices OPEC,last week of March 1987,Persian Gulf,11149,U.S. SHOULD REASSESS MIDEAST POLICY - ANALYST,1987-03-30T18:49:53,"The U.S. should reassess
 its Mideast policy in light of its rising dependence on
 imported oil, according to Charles Ebinger of the Center for
@@ -741,7 +741,7 @@ stream in 1983, to be test production not included in
 calculations for complying with the OPEC quota.
     Without Upper Zakum, the UAE would be producing roughly its
 quota in March, the sources added.
- REUTER",1
+ REUTER",2
 Q2,oil prices OPEC,last week of March 1987,Persian Gulf,1387,SAUDI SUCCESS SEEN IN CURBING OPEC PRODUCTION,1987-03-03T17:44:25,"Saudi Arabia will succeed in pressuring
 other members of the Organization of Petroleum Exporting
 Countries to stay within their production quotas, said Morgan
@@ -912,7 +912,7 @@ environment.""
 totalled eight mln metric tonnes, of which 67 pct was exported.
     In 1985, ADNOC marketed a total of 476,000 bpd of crude oil
 and 7.2 mln tonnes of refined products.
- Reuter",1
+ Reuter",2
 Q2,oil prices OPEC,last week of March 1987,Persian Gulf,17199,"QATAR""S BANKS SET FOR FURTHER LEAN SPELL",1987-04-26T02:25:43,"Bank profits in the Gulf oil state of
 Qatar are coming under renewed pressure and foreign banks are
 retrenching further in one of the region""s most overbanked
@@ -1003,7 +1003,7 @@ means business is unlikely to pick up this year although hopes
 are rising that the start of Qatari gas exploitation could
 provide a boost. But the threat of higher U.S. Interest rates
 may erode bank deposits as savings are moved offshore.
- REUTER",0
+ REUTER",1
 Q2,oil prices OPEC,last week of March 1987,Persian Gulf,17254,"WORLD OIL DEMAND LIKELY TO INCREASE, SUBROTO SAYS",1987-04-27T06:27:25,"Oil prices have stabilized in world
 markets and demand is likely to increase in the second half of
 the year, Indonesia's Mines and Energy Minister Subroto said.
@@ -1869,7 +1869,7 @@ to prevent violent fluctuations in the oil market.
     Cooperation between Arab states and Europe was advantageous
 for both sides, Al-Chalabi said, adding he hoped cooperation
 would ultimately lead to full-fledged Euro-Arab dialogue.
- Reuter",1
+ Reuter",0
 Q2,oil prices OPEC,last week of March 1987,Persian Gulf,6208,OPEC WANTS 18 DLR OIL PRICE - OAPEC OFFICIAL,1987-03-17T14:53:16,"OPEC believes world oil prices should
 be set around a fixed average price of 18 dlrs a barrel, OAPEC
 Assistant General Secretary Abdelaziz Al-Wattari said.
@@ -1884,7 +1884,7 @@ these sacrifices meant that market stability, though restored
 to a good level, was still under pressure, Al-Wattari said.
     ""A lasting stability in the world market requires a wider
 scope of international cooperation,"" he said.
- Reuter",1
+ Reuter",0
 Q2,oil prices OPEC,last week of March 1987,Persian Gulf,6348,KUWAIT SAYS NO OPEC MEMBER VIOLATING OUTPUT QUOTA,1987-03-18T03:54:11,"Kuwaiti Oil Minister Sheikh Ali
 al-Khalifa al-Sabah said in a newspaper interview that no OPEC
 member was exceeding oil production quotas allocated by the
@@ -1986,7 +1986,7 @@ quarters.""
 deliberately to cause slack demand in the market and the price
 to fall. But Opec would get through this period if members
 stuck together.
- REUTER",1
+ REUTER",0
 Q2,oil prices OPEC,last week of March 1987,Persian Gulf,9293,THATCHER DEFENDS UK OIL POLICY IN SAUDI INTERVIEW,1987-03-25T09:50:17,"British Prime Minister Margaret Thatcher
 denied in an interview published in Saudi Arabia today that her
 government's oil policy contributed to weakness in world oil
@@ -2038,7 +2038,7 @@ quarters.""
 deliberately to cause slack demand in the market and the price
 to fall. But Opec would get through this period if members
 stuck together.
- REUTER",1
+ REUTER",0
 Q3,interest rates,,Tokyo,11776,SEIPP SAYS GERMAN INTEREST RATES SHOULD FALL,1987-04-01T00:09:18,"The Bundesbank should take further
 steps to reduce German interest rates to protect the mark from
 further appreciation and to persuade investors to bring
@@ -2196,7 +2196,7 @@ depending on the option level on each vehicle.
 to ann new 1986 and 1987 Pontiacs sold from dealer stock and
 delivered to customers during the program period.  A customer
 may choose only one program, it said.
- Reuter",1
+ Reuter",2
 Q3,interest rates,,Tokyo,14642,DESJARDINS GROUP LOWERS VISA INTEREST RATE,1987-04-07T16:39:08,"(La Confederation des Caisses
 Populaires et d'Economie Desjardins), the Quebec credit union
 group, said it is lowering the interest rate on unpaid balances
@@ -2624,7 +2624,7 @@ meal 114 (113), all for shipments July onwards.
 meal 152 (150), all for shipments through May.  
     Soybean cake and expellers 166 (164), pellets 159 (157) and
 meal 149 (147), all for shipments June onwards.
- REUTER",2
+ REUTER",1
 Q4,grain exports,April 1987,,12428,U.K. GRAIN EXPORTS CONTINUE TO RISE SHARPLY,1987-04-02T05:10:11,"The U.K. Exported 517,600 tonnes of wheat
 and 315,800 tonnes of barley in the first 25 days of March, the
 Home Grown Cereals Authority (HGCA) said, quoting provisional
@@ -2635,7 +2635,7 @@ on the 4.02 mln exported in the same 1985/86 period.
     This season's total comprises 3.94 mln tonnes of wheat and
 3.66 mln barley, compared with 1.63 mln and 2.39 mln,
 respectively, a year ago.
- REUTER",2
+ REUTER",1
 Q4,grain exports,April 1987,,13173,ARGENTINE GRAIN/OILSEED EXPORT PRICES ADJUSTED,1987-04-03T16:58:13,"The Argentine Grain Board adjusted
 minimum export prices of grain and oilseed products in dlrs per
 tonne FOB, previous in brackets, as follows:
@@ -2644,7 +2644,7 @@ tonne FOB, previous in brackets, as follows:
 400 (410), 375 (385), 355 (365).               
     Soybean pellets for shipments through May 164 (162) and
 June onwards 161 (159).
- REUTER",2
+ REUTER",1
 Q4,grain exports,April 1987,,13179,EXPORT BUSINESS - GRAINS/OILSEEDS COMPLEX,1987-04-03T17:08:28,"Grain and oilseed complex export
 business reported since yesterday by government agencies and
 private exporters -
@@ -2712,7 +2712,7 @@ are levied on soybean for shipments May onwards to 177 dlrs per
 tonne FOB from 176.
     The resolution adjusting the export prices was signed
 yesterday but released today.
- REUTER",2
+ REUTER",1
 Q4,grain exports,April 1987,,14607,,1987-04-07T16:20:39,"DAILY PORTLAND GRAIN EXPORT PRICES - APRIL 7 
  Exporter offers for June shipment
     FOB ship in cents per bushel.
@@ -2722,7 +2722,7 @@ Q4,grain exports,April 1987,,14607,,1987-04-07T16:20:39,"DAILY PORTLAND GRAIN EX
  NO 2 OR BETTER DNS WHEAT 358     up 2    
  NO 2 BARLEY              209     unch    
  NO 2 YELLOW CORN         199-3/4 up 1    
- Reuter",2
+ Reuter",1
 Q4,grain exports,April 1987,,14716,EXPORT BUSINESS - GRAINS/OILSEEDS COMPLEX,1987-04-07T17:31:51,"Grain and oilseed complex export
 business reported since yesterday by government agencies and
 private exporters -
@@ -2794,14 +2794,14 @@ june onwards 330 (320).
 are levied in dlrs per tonne FOB, previous in brackets, as
 follows:
     Bran pollard wheat 40 (42), pellets 42 (44).
- REUTER",2
+ REUTER",1
 Q4,grain exports,April 1987,,15676,"EC GRANTS FREE MARKET BARLEY, MAIZE EXPORTS",1987-04-09T11:51:04,"The European Commission authorised the
 export of 65,000 tonnes of free market barley at today's tender
 at a maximum rebate of 138.75 European currency units and
 55,000 tonnes of French maize at 130 Ecus, grain traders here
 said.
     It rejected bids for breadmaking and feed wheat, they said.
- Reuter",2
+ Reuter",1
 Q4,grain exports,April 1987,,15866,"USDA ESTIMATES ARGENTINE COARSE GRAIN, WHEAT",1987-04-09T15:16:25,"The U.S. Agriculture Department
 forecast Argentina's 1986/87 coarse grain crop at 13.99 mln
 tonnes, vs 15.44 mln tonnes last month. It estimated the
@@ -2988,7 +2988,7 @@ tonnes --
  Domes Use    1.57    1.37     1.40   1.30
  Exports      3.10    3.30     3.94   3.95
  End Stocks   0.22    0.11     0.49   0.38
- Reuter",2
+ Reuter",1
 Q4,grain exports,April 1987,,15917,ARGENTINE 1986/87 GRAIN OILSEED REGISTRATIONS,1987-04-09T15:52:59,"Argentine grain board preliminary
 figures show 1986/87 crop export registrations of grains and
 oilseeds in the week to April 8, were as follows, in tonnes,
@@ -3008,7 +3008,7 @@ tonnes.
     SORGHUM                  220.5      (625.7)
     SOYBEAN                  561.3      (524.5)
     SUNFLOWERSEED             45.7      (213.2)
- REUTER",2
+ REUTER",1
 Q4,grain exports,April 1987,,15999,GRAIN SHIPMENTS TO THE USSR -- USDA,1987-04-09T16:54:29,"There were 287,700 tonnes of U.S.
 corn shipped to the Soviet Union in the week ended April 2,
 according to the U.S. Agriculture Department's latest Export
@@ -3023,7 +3023,7 @@ agreement.
 agreement, which ended September 30, amounted to 152,600 tonnes
 of wheat, 6,808,100 tonnes of corn and 1,518,700 tonnes of
 soybeans.
- Reuter",2
+ Reuter",1
 Q4,grain exports,April 1987,,16525,U.S. CORN EXPORTS SEEN WELL AHEAD OF LAST YEAR,1987-04-13T13:29:05,"Grain traders and analysts expect
 today's weekly U.S. corn export inspection figure to be well
 above last year, with wheat slightly better and soybeans about
@@ -3037,7 +3037,7 @@ year.
     Export guesses for all wheat ranged from 16.0 to 20.0 mln
 bushels, compared with 16.4 mln last week and 11.2 mln last
 year.
- Reuter",2
+ Reuter",1
 Q4,grain exports,April 1987,,16763,U.S. URGES JAPAN TO OPEN FARM MARKET FURTHER,1987-04-17T03:28:06,"U.S. Agriculture Secretary Richard Lyng
 has asked Japan to open its farm market further to help
 Washington cut its trade deficit and ease protectionist
@@ -3497,7 +3497,7 @@ founded in 1974, resigned for personal reasons, Hytek said.
     It also said Thomas Bay, Hytek's vice president for
 marketing, was appointed to the additional role of president
 and chief executive.
- Reuter",0
+ Reuter",1
 Q5,,15 June 1987,London,5102,SOUTHAM UNIT ACQUIRES WINNIPEG COMMUNITY PAPERS,1987-03-13T17:26:27,"<Southam Inc> said its Flyer Force unit
 acquired three community newspapers in Winnipeg with a combined
 circulation of 65,000 for undisclosed terms.
@@ -3900,7 +3900,7 @@ levels of producers.
     He said according to ICO statistics there was a shortfall
 of nine mln (60-kg) bags on the world market between October,
 the start of the coffee year, and February.
- Reuter",1
+ Reuter",2
 Q6,coffee exports,March 1987,Brazil,10640,COFFEE PRICES BAD NEWS FOR LATIN AMERICA -MINISTER,1987-03-29T01:57:33,"A senior Nicaraguan official said a
 recent plunge in coffee prices was economically and politically
 disastrous for Latin American coffee-producing countries.
@@ -3927,7 +3927,7 @@ Martinez said.
 consumer members lack the political will to fully support
 commodity agreements, and because consumers tried to dictate to
 producers.
- REUTER",1
+ REUTER",2
 Q6,coffee exports,March 1987,Brazil,10959,IBC EXPECTED TO MAINTAIN COFFEE EXPORT FORMULA,1987-03-30T13:42:14,"The Brazilian Coffee Institute,
 IBC, is expected to maintain its previous pricing system when
 it reopens export registrations, probably later this week,
@@ -4462,7 +4462,7 @@ ships.
 served to aggravate Brazil's balance of payments crisis, which
 last month prompted the government to suspend interest payments
 on 68 billion dlrs of commercial debt.
- Reuter",1
+ Reuter",2
 Q7,trade deficit,,USA,11446,TREASURY'S BAKER SEES SMALLER TRADE DEFICIT,1987-03-31T12:01:55,"Treasury secretary James Baker
 predicted the U.S. trade deficit would decline 15-20 billion
 dlrs this year.
@@ -4981,7 +4981,7 @@ seven pct from five pct for prices above 750 dlrs an ounce.
     The royalty cost cut combined with Galactic's previously
 announced conservative accounting change will lower charges
 against earnings by about 69 dlrs per ounce of gold produced.
- Reuter",0
+ Reuter",1
 Q8,gold prices,April 1987,London,11839,"PRECIOUS METALS CLIMATE IMPROVING, SAYS MONTAGU",1987-04-01T06:57:23,"The climate for precious metals is
 improving with prices benefiting from renewed inflation fears
 and the switching of funds from dollar and stock markets,
@@ -5110,7 +5110,7 @@ Q8,gold prices,April 1987,London,13900,GOLD FIELDS OF S. AFRICA PROFIT FALLS IN 
     Avg price per kg 27,371 rand vs 29,964
     NOTE - Full name of company is Gold Fields of South Africa
     Ltd <GLDF.J>.
- Reuter",0
+ Reuter",1
 Q8,gold prices,April 1987,London,13910,,1987-04-07T10:30:35,"U.S GOLD PRICES - APR 7
  Engelhard (unfabricated)   420.07  (423.03)
  Engelhard (fabricated)     441.07  (444.18)
@@ -5145,7 +5145,7 @@ NL> 29 pct, it said in a statement.
     As reported, Forrest Gold owns two mines in Western
 Australia producing a combined 37,000 ounces of gold a year. It
 also owns an undeveloped gold project.
- REUTER",0
+ REUTER",1
 Q8,gold prices,April 1987,London,15471,BELGIUM LAUNCHES BONDS WITH GOLD WARRANTS,1987-04-09T08:37:11,"The Kingdom of Belgium is launching 100
 mln Swiss francs of seven year notes with warrants attached to
 buy gold, lead mananger Credit Suisse said.
@@ -5206,7 +5206,7 @@ Bank dropped 10 to 5.60 and National four to 5.46.
 Bridge eight to 1.40, but Genoa gained 25 to 3.05.
     June share price index futures staged a late rally and
 finished 24.0 points higher at 1,824.0.
- REUTER",1
+ REUTER",2
 Q8,gold prices,April 1987,London,16149,ST.GOBAIN UNIT ISSUES ECU BOND WITH GOLD WARRANTS,1987-04-13T05:47:05,"St.Gobain Netherlands, guaranteed by Cie
 de St.Gobain, is issuing a 75 mln ECU bond with gold warrants
 attached, due May 6, 1992 carrying a 4-1/2 pct coupon and
@@ -5250,7 +5250,7 @@ price for gold of 368 dlrs an ounce.
 12 cts a share impact on earnings but he declined to give a
 specific forecast for 1987's first quarter, due to be released
 in 10 days, or for full year 1987 results.
- Reuter",0
+ Reuter",1
 Q8,gold prices,April 1987,London,16604,HOMESTAKE MULLS BUYING ORE RESERVES,1987-04-13T15:11:51,"Homestake Mining Co is considering
 acquiring more gold ore reserves in addition to the company's
 exploration efforts, chief executive Harry Conger told Reuters
@@ -5275,7 +5275,7 @@ reserve will be about 10 pct lower than last year's 45,400
 ounces due to start-up production problems.
     He said he believes gold prices will hold above the 400
 U.S. dlr an ounce level for the rest of 1987.
- Reuter",0
+ Reuter",1
 Q8,gold prices,April 1987,London,1942,"BELGIAN ECU COIN ISSUE PRICED, SALE DATE SET",1987-03-05T05:12:22,"A limited Belgian issue of silver Ecu
 coins with a face value of five Ecus will go on sale from March
 23 at a price of 500 Belgian francs each, a Finance Ministry
@@ -5298,7 +5298,7 @@ political act of symbolic value which aimed to make the
 Community's goal of monetary integration more concrete.
     The coins will be legal tender in Belgium but most demand
 is expected to come from coin collectors.
- REUTER",0
+ REUTER",1
 Q8,gold prices,April 1987,London,3793,"BRITAIN TO MINT NEW ""BRITANNIA"" GOLD COIN",1987-03-11T13:05:38,"Britain will from next autumn mint and
 market a new bullion coin called the ""Britannia"" containing one
 ounce of 24 carat gold, together with bullion coins of smaller
@@ -5511,7 +5511,7 @@ coins traded today at 906 marks, they said.
     Competition may also come from new gold coins, including
 Belgium's ECU, which began sales today. Britain and Australia
 also have plans to mint gold bullion coins, the analysts said.
- REUTER",0
+ REUTER",1
 Q9,oil production,May 1987,Saudi Arabia,11350,EXXON <XON> OIL AND GAS PRODUCTION ROSE IN 1986,1987-03-31T10:22:28,"Exxon Corp said in its annual report
 that it raised production in 1986 although it did not replace
 all oil and gas produced.
@@ -5683,7 +5683,7 @@ stream in 1983, to be test production not included in
 calculations for complying with the OPEC quota.
     Without Upper Zakum, the UAE would be producing roughly its
 quota in March, the sources added.
- REUTER",1
+ REUTER",0
 Q9,oil production,May 1987,Saudi Arabia,1387,SAUDI SUCCESS SEEN IN CURBING OPEC PRODUCTION,1987-03-03T17:44:25,"Saudi Arabia will succeed in pressuring
 other members of the Organization of Petroleum Exporting
 Countries to stay within their production quotas, said Morgan
@@ -6072,7 +6072,7 @@ exploratory wells.
     The bank said the recipient of the 20-year loan will be Oil
 India Ltd (OIL), which is the smaller of two public Indian
 petroleum exploration and production companies.
- Reuter",0
+ Reuter",1
 Q9,oil production,May 1987,Saudi Arabia,4604,INDIA GETS 140 MLN DLR WORLD BANK LOAN,1987-03-12T18:44:48,"The World Bank said it approved a
 140 mln dlr loan for India to help lessen that country's
 dependence on imported oil and spur development of its own
@@ -6084,7 +6084,7 @@ exploratory wells.
     The bank said the recipient of the 20-year loan will be Oil
 India Ltd (OIL), which is the smaller of two public Indian
 petroleum exploration and production companies.
- Reuter",0
+ Reuter",1
 Q9,oil production,May 1987,Saudi Arabia,5167,SAUDI OIL MINISTER SEES NO NEED TO ALTER OPEC PACT,1987-03-15T04:55:45,"Saudi Arabian Oil Minister Hisham Nazer
 said OPEC's December agreement to stabilise oil prices at 18
 dlrs a barrel was being implemented satisfactorily and there
@@ -6566,7 +6566,7 @@ the commission had understood the protest action and was now
 moving towards adapting the situation accordingly, thereby
 allowing the operators to withdraw their sugar from
 intervention once they got satisfaction.
- REUTER",1
+ REUTER",0
 Q10,sugar exports,,Cuba,13286,"INDONESIA IMPORTS 12,000 TONNES CUBAN SUGAR",1987-04-06T06:46:41,"Indonesia has imported 12,000 tonnes of
 refined sugar from Cuba to meet consumer demand in the province
 of South Sulawesi, the head of the provincial food agency said.
@@ -6874,7 +6874,7 @@ merely economic pact.
 the less capcity we have to buy their goods and repay the
 region's 360 billion dollar foreign debt,"" GEPLACEA's Latorre
 said.
- Reuter",1
+ Reuter",2
 Q10,sugar exports,,Cuba,684,CUBA TELLS TRADERS SUGAR EXPORTS MAY BE DELAYED,1987-03-02T14:21:46,"Cuba has told international sugar
 operators who have bought its sugar for shipment in March that
 these contracts will take second place to Cuba's direct
@@ -7772,7 +7772,7 @@ farmers,"" said Carney.
     The problem causes pain for many nations and increases the
 already dangerously high debts that they owe mainly to U.S.,
 Japanese and EC banks.
- REUTER",0
+ REUTER",1
 Q12,bank profits,,Canada,17199,"QATAR""S BANKS SET FOR FURTHER LEAN SPELL",1987-04-26T02:25:43,"Bank profits in the Gulf oil state of
 Qatar are coming under renewed pressure and foreign banks are
 retrenching further in one of the region""s most overbanked
@@ -8489,7 +8489,7 @@ tonnes against 44,483 tonnes the previous week.
     Thailand exported 1.23 mln tonnes of rice in January/March,
 down from 1.29 mln tonnes a year ago. It has commitments to
 export another 381,171 tonnes this year.
- REUTER",2
+ REUTER",1
 Q13,rice exports,April 1987,Thailand,13366,REUTER COMMODITIES NEWS HIGHLIGHTS 0700 GMT - APRIL 7,1987-04-07T03:19:54,"Thailand exported 75,160 tonnes of rice in the
 week ended March 31, down from 88,785 tonnes the previous week,
 the Commerce Ministry said. (XYYE 0405)
@@ -8576,7 +8576,7 @@ earnings declined 18 pct, maize 66 pct, sugar 45 pct, tin 26
 pct and canned pineapples seven pct.
     Products registering high export growth were jewellery up
 64 pct, clothing 57 pct and rubber 35 pct.
- REUTER",1
+ REUTER",2
 Q13,rice exports,April 1987,Thailand,14858,JAPAN MINISTRY SAYS OPEN FARM TRADE WOULD HIT U.S.,1987-04-08T04:41:01,"Japan's Agriculture Ministry, angered by
 U.S. Demands that Japan open its farm products market, will
 tell U.S. Officials at talks later this month that
@@ -9053,7 +9053,7 @@ transit and reporting discrepancies in some countries.
  Dom. Use    321.41  321.87    317.58  317.46
  Exports      12.11   12.22     12.49   12.39
  End Stocks   21.19   21.78     24.71   24.75
- Reuter",1
+ Reuter",0
 Q13,rice exports,April 1987,Thailand,15928,RICE SUPPLY/DEMAND FOR THAILAND -- USDA,1987-04-09T15:58:20,"The U.S. Agriculture Department
 detailed rice supply/demand milled-basis data for Thailand, the
 world's major rice exporter, as follows in mln tonnes --       
@@ -9299,7 +9299,7 @@ industry were good arguments for continuing the sugar drive.
 agricultural sector were needed to help domestic industry
 develop and because of ""over-production and price intervention
 in the developed nations.""
- REUTER",1
+ REUTER",0
 Q13,rice exports,April 1987,Thailand,19388,CCC CREDIT GUARANTEES TO EL SALVADOR REALLOCATED,1987-06-19T15:39:39,"The Commodity Credit Corporation
 (CCC) has reallocated 1.3 mln dlrs in credit guarantees
 originally granted to cover the sale of protein meals to El
@@ -9311,7 +9311,7 @@ guarantee line of 1.3 mln dlrs, the department said.
     All sales under the credit guarantee lines must be
 registered and exports completed by September 30, the
 department said.
- Reuter",1
+ Reuter",0
 Q13,rice exports,April 1987,Thailand,19835,"PAKISTAN ALLOWS PRIVATE COTTON, RICE EXPORTS",1987-06-29T14:48:41,"The Pakistani government allowed the
 private sector to export cotton and rice in a new trade policy
 announced to cover the next three years.
@@ -10335,7 +10335,7 @@ U.K. Insurance area was encouraging.
 pct also made it likely that BAT would soon be looking to make
 major acquisitions, they said.
  Reuter",1
-Q15,,20 October 1987,New York,19994,"Tokyo's stock index falls 1,336.00 points to 24,410.56 after 87 minutes",1987-10-19T21:32:21,"Tokyo's stock index falls 1,336.00 points to 24,410.56 after 87 minutes",0
+Q15,,20 October 1987,New York,19994,"Tokyo's stock index falls 1,336.00 points to 24,410.56 after 87 minutes",1987-10-19T21:32:21,"Tokyo's stock index falls 1,336.00 points to 24,410.56 after 87 minutes",1
 Q15,,20 October 1987,New York,19995,"EXPLOSION IN PHILIPPINE CONGRESS, NO INJURIES",1987-10-19T21:58:03,"An explosive device blew up in the
 Philippine Congress building early on Tuesday, a congressional
 security official said.
@@ -10357,7 +10357,7 @@ measures,"" the Foreign Ministry said in a statement.
 navigation had increased after the missile attack on a
 U.S.-flagged tanker in Kuwaiti territorial waters last Friday.
  REUTER",0
-Q15,,20 October 1987,New York,19997,"Tokyo stock index ends morning trade 1,873.80 points down at 23,872.76",1987-10-19T22:10:48,"Tokyo stock index ends morning trade 1,873.80 points down at 23,872.76",0
+Q15,,20 October 1987,New York,19997,"Tokyo stock index ends morning trade 1,873.80 points down at 23,872.76",1987-10-19T22:10:48,"Tokyo stock index ends morning trade 1,873.80 points down at 23,872.76",1
 Q15,,20 October 1987,New York,19998,VENEZUELA SEES FLAT OIL PRICE DESPITE U.S. ATTACK,1987-10-19T23:05:03,"World oil prices would remain stable
 despite the U.S. Attack against Iranian oil platforms and
 growing tension in the Gulf, Venezuelan Energy Minister Arturo
@@ -10389,7 +10389,7 @@ compete in the growing market for low-end processors.
 sophisticated models which have more generous profit margins,
 he said.
  REUTER",0
-Q15,,20 October 1987,New York,20000,"Japan to take wait-and-see stance on Tokyo stock movement, senior official",1987-10-19T23:47:41,"Japan to take wait-and-see stance on Tokyo stock movement, senior official",0
+Q15,,20 October 1987,New York,20000,"Japan to take wait-and-see stance on Tokyo stock movement, senior official",1987-10-19T23:47:41,"Japan to take wait-and-see stance on Tokyo stock movement, senior official",1
 Q15,,20 October 1987,New York,20001,IF DOLLAR FOLLOWS WALL STREET JAPANESE WILL DIVEST,1987-10-19T23:49:31,"If the dollar goes the way of Wall Street,
 Japanese will finally move out of dollar investments in a
 serious way, Japan investment managers say.
@@ -10433,7 +10433,7 @@ bonds markets has not changed,"" said Norio Okutsu, assistant
 general manager of Nikko Securities' bond department. ""But new
 outflows of funds to the U.S. Will be decreasing.""  However,
 this was already evident three months ago, he said.
- REUTER",1
+ REUTER",2
 Q15,,20 October 1987,New York,20002,NEC TO SUPPLY CHIP TECHNOLOGY TO FRANCE,1987-10-19T23:58:39,"NEC Corp <NIPN.T> will supply <Matra-Harris
 Semiconducteurs SA(A)> (MHS) of France with manufacturing
 technology for 16-bit microchips used in microcomputers, an NEC
@@ -10455,7 +10455,7 @@ in New York stock prices overnight.
     He said the Ministry is in close contact with the Tokyo
 Stock Exchange, but has no plans yet to take any specific
 measures regarding the fall.
- REUTER",1
+ REUTER",2
 Q15,,20 October 1987,New York,20004,MEXICAN STOCKMARKET HEAD SEES NO CRISIS AFTER FALL,1987-10-20T00:08:10,"The outlook for Mexico's economy and
 stockmarket remains optimistic despite the market's worst-ever
 fall of 52,671.56 points on Monday, the president of the
@@ -10487,7 +10487,7 @@ compared to an average of 53 mln was an indication the day's
 drop was not a sign of a major collapse.
     He also denied rumours that the day's loss was the result
 of government and brokerage house manipulation.
- REUTER",1
+ REUTER",2
 Q15,,20 October 1987,New York,20005,ASIAN COCOA PRODUCERS EXPAND DESPITE CRITICS,1987-10-20T00:15:04,"Asian cocoa producers are expanding
 output despite depressed world prices and they dismiss
 suggestions in the London market that their cocoa is inferior.
@@ -10548,7 +10548,7 @@ harvesting and fermentation techniques.
 indistinguishable from West African output if treated in the
 same way but this is not possible on the larger Malaysian
 estates.
- REUTER",1
+ REUTER",0
 Q15,,20 October 1987,New York,20006,"Tokyo stock index down 2,210.19 points to 23,536.37 in early afternoon",1987-10-20T00:20:44,"Tokyo stock index down 2,210.19 points to 23,536.37 in early afternoon",1
 Q15,,20 October 1987,New York,20007,JAPANESE PREMIER SAYS HE WATCHING STOCK SITUATION,1987-10-20T00:30:35,"Japanese Prime Minister Yasuhiro Nakasone
 was quoted by Kyodo News Service as saying he was watching the
@@ -10561,7 +10561,7 @@ sell-off ""Black Monday,"" Nakasone said: ""Compared with times past,
 economics have changed completely."" He rejected a comparison
 between the present situation and the stock market collapse of
 1929 and the recession which followed.
- REUTER",1
+ REUTER",2
 Q15,,20 October 1987,New York,20008,MALAYSIA ADVISED TO RAISE CRUDE OIL OUTPUT IN 1988,1987-10-20T00:48:57,"Malaysia's national oil company,
 Petronas, has advised the government to raise crude oil output
 to 540,000 barrels a day (bpd) in 1988 from a current 500,000
@@ -10573,8 +10573,8 @@ unveils the country's budget. Malaysia raised output this month
 to current levels from 420,000 bpd after reviewing the world
 oil market. In May, Malaysia cut output to 420,000 bpd from
 459,000 in response to a call by OPEC to boost prices.
- REUTER",1
-Q15,,20 October 1987,New York,20009,Sumita welcomes U.S.-West German joint confirmation of Louvre accord,1987-10-20T02:15:10,Sumita welcomes U.S.-West German joint confirmation of Louvre accord,1
+ REUTER",0
+Q15,,20 October 1987,New York,20009,Sumita welcomes U.S.-West German joint confirmation of Louvre accord,1987-10-20T02:15:10,Sumita welcomes U.S.-West German joint confirmation of Louvre accord,0
 Q15,,20 October 1987,New York,20010,"Tokyo stock index slumps 14.9 pct to close at 21,910.08",1987-10-20T02:18:33,"Tokyo stock index slumps 14.9 pct to close at 21,910.08",1
 Q15,,20 October 1987,New York,20011,Sumita says world stockmarkets excessively concerned about economic future,1987-10-20T02:20:31,Sumita says world stockmarkets excessively concerned about economic future,1
 Q15,,20 October 1987,New York,20012,SUMITA WELCOMES U.S.-JAPAN AGREEMENT ON LOUVRE,1987-10-20T02:29:24,"Bank of Japan governor Satoshi Sumita said
@@ -10588,7 +10588,7 @@ he said. The accord called for stability in foreign exchange
 rates. Exchange rates generally are regaining stability and the
 economies of industrialised nations are heading for a steady
 recovery, he said.
- REUTER",1
+ REUTER",0
 Q15,,20 October 1987,New York,20013,NEW ZEALAND WILL CONTINUE FIRM MONETARY POLICY,1987-10-20T02:31:05,"The Reserve Bank of New Zealand said
 there was no evidence to suggest the fall in share prices had
 affected financial stability and it would maintain its firm

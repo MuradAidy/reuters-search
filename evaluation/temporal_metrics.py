@@ -1,3 +1,4 @@
+
 import csv
 import json
 
@@ -23,28 +24,37 @@ with open("evaluation/temporal_annotated.csv",
         if row["title"] and row["title"] != text:
             text = row["title"] + "\n" + text
 
-        predicted = extract_temporal(text, row["date"])
+        predicted = list(extract_temporal(text, row["date"]))
 
+        total += len(expected)
+
+        remaining = []
+
+        # First, match correctly normalized expressions.
         for item in expected:
-            total += 1
+            for i, p in enumerate(predicted):
+                if (normalize(p["text"]) == normalize(item["text"])
+                        and p["value"] == item["value"]
+                        and p.get("end") == item.get("end")):
 
-            matches = [
-                p for p in predicted
-                if normalize(p["text"]) == normalize(item["text"])
-            ]
+                    found += 1
+                    correct += 1
+                    predicted.pop(i)
+                    break
+            else:
+                remaining.append(item)
 
-            if matches:
-                found += 1
-
-                for p in matches:
-                    if (p["value"] == item["value"]
-                            and p.get("end") == item.get("end")):
-                        correct += 1
-                        break
+        # Then, match detected expressions with incorrect values.
+        for item in remaining:
+            for i, p in enumerate(predicted):
+                if normalize(p["text"]) == normalize(item["text"]):
+                    found += 1
+                    predicted.pop(i)
+                    break
 
 print("Expected expressions:", total)
 print("Detected expressions:", found)
 print("Correct normalizations:", correct)
-print("Detection recall:", round(found / total, 4))
+print("Detection recall:", round(found / total, 4) if total else 0)
 print("Normalization accuracy:", round(correct / found, 4) if found else 0)
-print("Overall correctness:", round(correct / total, 4))
+print("Overall correctness:", round(correct / total, 4) if total else 0)

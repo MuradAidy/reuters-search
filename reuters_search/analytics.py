@@ -1,5 +1,5 @@
 ﻿from .search import es
-from .query import process_query
+from .query import process_query, process_temporal_range
 
 def top_georeferences():
     response = es.search(
@@ -56,7 +56,8 @@ def top_reuters_places():
 
 
 def temporal_histogram(text="", time="", place=""):
-    text, date, location = process_query(text, time, place)
+    text, _, location = process_query(text, time, place)
+    date_range = process_temporal_range(time)
     filters = []
 
     if text:
@@ -67,12 +68,12 @@ def temporal_histogram(text="", time="", place=""):
             }
         })
 
-    if date:
+    if date_range:
         filters.append({
             "range": {
                 "date": {
-                    "gte": date + "||-7d",
-                    "lte": date + "||+7d"
+                    "gte": date_range[0],
+                    "lte": date_range[1]
                 }
             }
         })
