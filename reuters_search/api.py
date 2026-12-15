@@ -48,8 +48,8 @@ def georeferences():
 
 
 @app.get("/histogram")
-def histogram(text: str = ""):
-    return temporal_histogram(text)
+def histogram(text: str = "", time: str = "", place: str = ""):
+    return temporal_histogram(text, time, place)
 
 web_folder = Path(__file__).parent / "web"
 

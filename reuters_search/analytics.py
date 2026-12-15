@@ -1,5 +1,5 @@
 ﻿from .search import es
-
+from .query import process_query
 
 def top_georeferences():
     response = es.search(
@@ -55,18 +55,39 @@ def top_reuters_places():
     return response["aggregations"]["places"]["buckets"]
 
 
-def temporal_histogram(text=""):
-    query = {"match_all": {}}
+def temporal_histogram(text="", time="", place=""):
+    text, date, location = process_query(text, time, place)
+    filters = []
 
     if text:
-        query = {"multi_match": {
-            "query": text,
-            "fields": ["title", "content"]
-        }}
+        filters.append({
+            "multi_match": {
+                "query": text,
+                "fields": ["title", "content"]
+            }
+        })
+
+    if date:
+        filters.append({
+            "range": {
+                "date": {
+                    "gte": date + "||-7d",
+                    "lte": date + "||+7d"
+                }
+            }
+        })
+
+    if location:
+        filters.append({
+            "geo_distance": {
+                "distance": "500km",
+                "geopoint": location
+            }
+        })
 
     response = es.search(
         index="reuters",
-        query=query,
+        query={"bool": {"filter": filters}},
         size=0,
         aggs={
             "dates": {

@@ -121,12 +121,14 @@ async function loadPlaces() {
 
 
 async function loadHistogram() {
-    const text = document.getElementById("text").value;
+    const params = new URLSearchParams({
+        text: document.getElementById("text").value,
+        time: document.getElementById("time").value,
+        place: document.getElementById("place").value
+    });
 
     try {
-        const data = await getData(
-            "/histogram?text=" + encodeURIComponent(text)
-        );
+        const data = await getData("/histogram?" + params);
 
         if (chart) chart.destroy();
 
