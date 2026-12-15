@@ -235,6 +235,8 @@ The evaluation includes:
 | Recall | 0.4231 |
 | F1-score | 0.5163 |
 
+These are the originally reported geographic results (TP=245, FP=125, FN=334). A later run on another machine returned TP=246, FP=126, FN=333: precision 0.6613, recall 0.4249, and F1 0.5174. The earlier machine's environment and input fingerprints are unavailable, so the small discrepancy is an unresolved reproducibility limitation; its exact cause has not been established.
+
 ### Temporal Evaluation
 
 | Metric | Result |
@@ -256,9 +258,9 @@ The evaluation includes:
 | BM25 + Time + Geo | 0.9133 | 0.7126 | 0.7162 |
 | Hybrid | 0.9133 | 0.7157 | 0.7126 |
 
-The hybrid search achieved the highest MAP and shared the highest Precision@10. Temporal and geographic search achieved the highest nDCG@10.
+These retrieval metrics are based on the saved, manually reviewed evaluation snapshot in `evaluation/rankings.csv` and `evaluation/judgments_annotated.csv`. They use pooled judgments and rankings truncated at 20 results, rather than exhaustive collection judgments. Equal-score results can appear in a different order in a live index, so these figures describe the saved snapshot and are not a guarantee of identical live rankings.
 
-Temporal annotations and retrieval relevance judgments were prepared with AI assistance and require human validation before the results are considered final.
+The hybrid search achieved the highest MAP and shared the highest Precision@10 on that snapshot. Temporal and geographic search achieved the highest nDCG@10. Temporal annotations and retrieval relevance judgments were reviewed manually with AI assistance.
 
 ### Running the Evaluation
 
@@ -274,6 +276,8 @@ python -m evaluation.retrieval_metrics
 
 - Geographic ambiguity and historical country names.
 - Incomplete geographic coverage.
+- `New York` is detected but unresolved because the city lookup uses the canonical name `New York City`. Q15 therefore has no geographic scoring signal.
+- `Georgia` resolves to the country even in an explicit U.S. context; U.S. state disambiguation is not implemented.
 - Incorrect normalization of some temporal expressions.
 - Ranking limitations for ambiguous and location-specific queries.
 - Internet access is required for initial model downloads and external map and chart resources.
@@ -285,8 +289,8 @@ python -m evaluation.retrieval_metrics
 - [x] Task 3 — Elasticsearch Mapping and Settings
 - [x] Task 4 — Document Indexing
 - [x] Task 5 — Search Engine and Analytics
-- [ ] Task 6 — Evaluation Implementation and Error Analysis
-- [ ] Final Human Validation
+- [x] Task 6 — Evaluation Implementation and Error Analysis
+- [x] Final Human Validation
 
 ## Team
 
