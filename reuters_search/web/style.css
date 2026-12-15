@@ -38,6 +38,41 @@ button:hover {
     background: #365975;
 }
 
+.autocomplete {
+    display: inline-block;
+    position: relative;
+}
+
+#suggestions {
+    position: absolute;
+    top: 100%;
+    left: 5px;
+    width: max-content;
+    min-width: calc(100% - 10px);
+    max-width: min(500px, 75vw);
+    max-height: 320px;
+    overflow-y: auto;
+    background: white;
+    border: 1px solid #ccc;
+    border-radius: 5px;
+    box-shadow: 0 4px 8px #0002;
+    z-index: 1001;
+}
+
+#suggestions button {
+    display: block;
+    width: 100%;
+    background: white;
+    color: #222;
+    text-align: left;
+    border-radius: 0;
+}
+
+#suggestions button:hover,
+#suggestions button:focus-visible {
+    background: #f4f5f7;
+}
+
 article {
     border-bottom: 1px solid #ddd;
     padding: 15px 0;

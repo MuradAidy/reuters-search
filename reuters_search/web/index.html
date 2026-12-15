@@ -18,10 +18,12 @@
     <p>Search by text, time and location</p>
 
     <section>
-        <input id="text" placeholder="Search keywords"
-               list="suggestions" oninput="loadSuggestions()">
-
-        <datalist id="suggestions"></datalist>
+        <div class="autocomplete">
+            <input id="text" placeholder="Search keywords" autocomplete="off"
+                   aria-label="Search keywords" aria-controls="suggestions"
+                   aria-expanded="false" oninput="loadSuggestions()">
+            <div id="suggestions" hidden></div>
+        </div>
 
         <input id="time" placeholder="Time: February 1987">
         <input id="place" placeholder="Location: Brazil">

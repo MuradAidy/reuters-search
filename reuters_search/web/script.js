@@ -19,11 +19,26 @@ async function getData(url) {
 }
 
 
+let suggestionRequest = 0;
+
+function hideSuggestions() {
+    // Also invalidate any request that is still waiting for a response.
+    suggestionRequest++;
+    document.getElementById("suggestions").replaceChildren();
+    document.getElementById("suggestions").hidden = true;
+    document.getElementById("text").setAttribute("aria-expanded", "false");
+}
+
+document.addEventListener("click", event => {
+    if (!event.target.closest(".autocomplete")) hideSuggestions();
+});
+
 async function loadSuggestions() {
     const text = document.getElementById("text").value;
     const list = document.getElementById("suggestions");
 
-    list.replaceChildren();
+    hideSuggestions();
+    const request = suggestionRequest;
 
     if (text.length < 3) return;
 
@@ -32,13 +47,23 @@ async function loadSuggestions() {
             "/autocomplete?text=" + encodeURIComponent(text)
         );
 
+        if (request !== suggestionRequest) return;
+
         for (const title of titles) {
-            const option = document.createElement("option");
-            option.value = title;
+            const option = document.createElement("button");
+            option.type = "button";
+            option.textContent = title;
+            option.addEventListener("click", () => {
+                document.getElementById("text").value = title;
+                hideSuggestions();
+                document.getElementById("text").focus();
+            });
             list.appendChild(option);
         }
+        list.hidden = titles.length === 0;
+        document.getElementById("text").setAttribute("aria-expanded", String(!list.hidden));
     } catch {
-        list.replaceChildren();
+        if (request === suggestionRequest) hideSuggestions();
     }
 }
 
