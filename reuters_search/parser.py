@@ -5,7 +5,6 @@ from bs4 import BeautifulSoup
 
 DATA_DIR = Path(__file__).resolve().parent.parent / "data"
 
-
 def field(article, name):
     tag = article.find(name)
     if tag:
@@ -49,6 +48,7 @@ def parse_file(path, missing):
     for code in range(32):
         if code not in (9, 10, 13):
             source = source.replace(chr(code), "").replace(f"&#{code};", "")
+
     document = BeautifulSoup(source, "html.parser")
     for article in document.find_all("reuters"):
         title = field(article, "title")
